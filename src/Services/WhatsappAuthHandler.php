@@ -10,7 +10,7 @@ use GuzzleHttp\Psr7\Request as GuzzleRequest;
 
 class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
 {
-    private function getOtp()
+    public function getOtp()
     {
         $otp = rand(1000, 9999);
 
@@ -88,7 +88,7 @@ class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
         return $this->buildOtpPayload($requestData);
     }
 
-    private function buildOtpPayload(OtpRequest $requestData): array
+    public function buildOtpPayload(OtpRequest $requestData): array
     {
         $encryptedOtp = $this->enctyptOtp($requestData->id, $requestData->otp);
 
@@ -168,7 +168,7 @@ class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
         return $request;
     }
 
-    private function generateWhatsappUrl($otp)
+    public function generateWhatsappUrl($otp)
     {
         $reciverNumber = preg_replace('/\D/', '', config('ws-login-hook.whatsapp_reciver_number'));
         $message = __("Send Message Without Modification", locale: locale());

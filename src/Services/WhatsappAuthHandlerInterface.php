@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 
 interface WhatsappAuthHandlerInterface
 {
-    private function getOtp();
+    public function getOtp();
 
     public function enctyptOtp($id, $otp);
 
@@ -15,7 +15,7 @@ interface WhatsappAuthHandlerInterface
 
     public function generateOtp($serialNumber = null, $model);
 
-    private function buildOtpPayload(OtpRequest $requestData): array;
+    public function buildOtpPayload(OtpRequest $requestData): array;
 
     public static function otpChannelName(string $serialNumber): string;
 
@@ -27,7 +27,7 @@ interface WhatsappAuthHandlerInterface
 
     public function getRequestStatus($requestId, $serialNumber);
 
-    private function generateWhatsappUrl($otp);
+    public function generateWhatsappUrl($otp);
 
     static function sendWsMessage($message, $phone);
 
