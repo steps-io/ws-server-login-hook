@@ -5,5 +5,5 @@ use Illuminate\Http\JsonResponse;
 
 interface WsLoginHook
 {
-    public static function loggedInResponse($phoneData): JsonResponse;
+    public static function loggedInResponse($phoneData, $request = null): JsonResponse;
 }

@@ -80,6 +80,6 @@ class WhatsappAuthHookController extends Controller
         $handleMobileNumber['profile_name'] = $requestStatus->profile_name;
         $requestStatus->delete();
 
-        return $requestStatus->model_type::loggedInResponse($handleMobileNumber);
+        return $requestStatus->model_type::loggedInResponse($handleMobileNumber, $request);
     }
 }
