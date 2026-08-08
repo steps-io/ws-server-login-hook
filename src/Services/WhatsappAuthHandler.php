@@ -8,7 +8,7 @@ use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 
-class WhatsappAuthHandler
+class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
 {
     private function getOtp()
     {

@@ -5,7 +5,7 @@ namespace Steps\WsLoginHook\Http\Controllers;
 use Illuminate\Http\Request;
 use Steps\WsLoginHook\Events\OtpLoginStatusUpdated;
 use Steps\WsLoginHook\Http\Requests\WsLoginHookLoginRequest;
-use Steps\WsLoginHook\Services\WhatsappAuthHandler;
+use Steps\WsLoginHook\Services\WhatsappAuthHandlerInterface;
 use Steps\WsLoginHook\Events\WsHookEvent;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Event;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Event;
 class WhatsappAuthHookController extends Controller
 {
 
-    public function __construct(protected WhatsappAuthHandler $whatsappAuthHandler)
+    public function __construct(protected WhatsappAuthHandlerInterface $whatsappAuthHandler)
     {
     }
 

@@ -2,6 +2,8 @@
 namespace  Steps\WsLoginHook\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Steps\WsLoginHook\Services\WhatsappAuthHandler;
+use Steps\WsLoginHook\Services\WhatsappAuthHandlerInterface;
 
 class WsLoginHookServiceProvider extends ServiceProvider
 {
@@ -26,5 +28,11 @@ class WsLoginHookServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(
             __DIR__.'/../../config/ws-login-hook.php', 'ws-login-hook'
         );
+
+        $this->app->bind(WhatsappAuthHandlerInterface::class, function () {
+            $service = config('ws-login-hook.ws_service', WhatsappAuthHandler::class);
+
+            return $this->app->make($service);
+        });
     }
 }
