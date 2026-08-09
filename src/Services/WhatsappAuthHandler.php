@@ -176,7 +176,7 @@ class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
 
         return 'https://wa.me/'.$reciverNumber.'?text='.rawurlencode($message);
     }
-    static function sendWsMessage($message, $phone)
+    static function sendWsMessage($message, $phone, $otpRequest, $parsed)
     {
         try {
 

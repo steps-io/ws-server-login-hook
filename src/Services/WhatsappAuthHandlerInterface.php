@@ -29,7 +29,7 @@ interface WhatsappAuthHandlerInterface
 
     public function generateWhatsappUrl($otp);
 
-    static function sendWsMessage($message, $phone);
+    static function sendWsMessage($message, $phone, $otpRequest, $parsed);
 
     public function validatePhoneNumber($phone_number, $country_code = '');
 

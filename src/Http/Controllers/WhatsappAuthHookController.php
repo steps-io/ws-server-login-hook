@@ -47,7 +47,7 @@ class WhatsappAuthHookController extends Controller
 
         Event::dispatch(new WsHookEvent($otpRequest, $otpRequest->modelable));
         $message = $this->whatsappAuthHandler->getMessage($otpRequest->locale);
-        $this->whatsappAuthHandler->sendWsMessage($message, $handleMobileNumber['phone_number']);
+        $this->whatsappAuthHandler->sendWsMessage($message, $handleMobileNumber['phone_number'],$otpRequest,$parsed);
 
         broadcast(new OtpLoginStatusUpdated($otpRequest->serial_number, 'success'));
 
