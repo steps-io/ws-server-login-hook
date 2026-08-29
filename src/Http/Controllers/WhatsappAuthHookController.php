@@ -69,7 +69,7 @@ class WhatsappAuthHookController extends Controller
         }
 
         if ($requestStatus->status == 'pending') {
-            return response()->json(['status' => 'error', 'message' => 'Request is pending'], 422);
+            return response()->json(['status' => 'error', 'message' => 'Request is pending'], 402);
         }
 
         if ($requestStatus->is_expired) {
