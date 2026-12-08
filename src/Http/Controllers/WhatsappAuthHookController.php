@@ -78,6 +78,8 @@ class WhatsappAuthHookController extends Controller
 
         $handleMobileNumber = $this->whatsappAuthHandler->validatePhoneNumber($requestStatus->mobile);
         $handleMobileNumber['profile_name'] = $requestStatus->profile_name;
+        $handleMobileNumber['otp_request'] = $requestStatus->toArray();
+
         $requestStatus->delete();
 
         return $requestStatus->model_type::loggedInResponse($handleMobileNumber, $request);
