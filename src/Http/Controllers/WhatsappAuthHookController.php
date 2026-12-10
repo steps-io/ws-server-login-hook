@@ -19,6 +19,7 @@ class WhatsappAuthHookController extends Controller
 
     public function wsWebhook(Request $request)
     {
+        logger("hook data", $request->all());
         $parsed = $this->whatsappAuthHandler->handleWsWebhook($request);
         $otpRequest = $this->whatsappAuthHandler->verifyOtp($parsed['message']);
         
