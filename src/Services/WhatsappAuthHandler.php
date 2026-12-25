@@ -3,7 +3,9 @@
 namespace Steps\WsLoginHook\Services;
 
 use Steps\WsLoginHook\Models\OtpRequest;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Carbon\Carbon;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
@@ -201,6 +203,55 @@ class WhatsappAuthHandler implements WhatsappAuthHandlerInterface
             logger('sendWsMessage error', [$e->getMessage()]);
             return ["Result" => "false", "Message" => $e->getMessage()];
         }
+    }
+
+    /**
+     * Sends a template that Meta approved: the only message a customer gets when they did not write in the last 24 hours.
+     *
+     * @param array $parameters the values of {{1}}, {{2}}, ... of the body, in order
+     * @return array Result: "true", "false" (refused, it can be sent again), or "unknown" (no clear answer: it may have been
+     *               delivered, so do not send it again)
+     */
+    static function sendTemplate($phone, $name, $language, array $parameters = [])
+    {
+        $body = ['phone' => $phone, 'template' => ['name' => $name, 'language' => ['code' => $language]]];
+        if ($parameters) {
+            $body['template']['components'] = [[
+                'type' => 'body',
+                'parameters' => array_map(fn ($value) => ['type' => 'text', 'text' => self::templateText($value)], array_values($parameters)),
+            ]];
+        }
+
+        try {
+            $response = Http::withToken((string) config('ws-login-hook.ws_api_token'))
+                ->acceptJson()
+                ->timeout(20)
+                ->post(rtrim((string) config('ws-login-hook.whatsapp_base_url'), '/').'/api/send/template', $body);
+        } catch (ConnectionException $e) {
+            // 28 = timeout, the request may have arrived
+            $unknown = str_contains($e->getMessage(), 'cURL error 28');
+
+            return ['Result' => $unknown ? 'unknown' : 'false', 'Message' => $e->getMessage()];
+        }
+
+        if ($response->serverError()) {
+            return ['Result' => 'unknown', 'Message' => 'HTTP '.$response->status()];
+        }
+
+        // HTTP 200 with data.success = false when Meta refuses it
+        if ($response->failed() || $response->json('data.success') !== true) {
+            return ['Result' => 'false', 'Message' => 'HTTP '.$response->status().' '.$response->body()];
+        }
+
+        return ['Result' => 'true', 'data' => $response->json('data')];
+    }
+
+    /** Meta refuses an empty value, new lines, tabs and more than 4 spaces. */
+    private static function templateText($value): string
+    {
+        $text = trim(preg_replace('/\s+/u', ' ', (string) $value));
+
+        return $text === '' ? '-' : $text;
     }
 
     public function validatePhoneNumber($phone_number, $country_code = '')
