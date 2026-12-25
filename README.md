@@ -227,6 +227,14 @@ curl -X POST "{{YOUR_PROJECT_URL}}/api/ws-login-hook/hook-otp-login" \
   - `422` - `{"status": "error", "message": "Request is pending"}` if the OTP has not been verified yet.
   - `422` - `{"status": "error", "message": "OTP expired"}` if the OTP has expired.
 
+## Sending a template
+
+```php
+WhatsappAuthHandler::sendTemplate('+201000000000', 'billing_invoice_issued', 'ar', ['Ahmed', '1,000.00 EGP']);
+```
+
+Sends a template approved by Meta (`POST {WS_BASE_URL}/api/send/template`). The parameters are the values of `{{1}}`, `{{2}}`, ... of its body. The template must be synced in the ws dashboard. Returns `Result`: `"true"`, `"false"` (refused) or `"unknown"` (a timeout or a server error: it may have been delivered, so do not send it again).
+
 ## License
 
 MIT
